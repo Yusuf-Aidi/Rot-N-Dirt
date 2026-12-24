@@ -24,7 +24,7 @@ export default function Home() {
             TEGAL, IDN // DROP 01
           </span>
 
-          <h1 className="max-w-4xl text-5xl font-bold uppercase leading-[0.92] tracking-tight text-ink md:text-7xl">
+          <h1 className="max-w-4xl text-5xl font-bold uppercase leading-[0.92] tracking-tight text-white md:text-7xl">
             It's Not About
             <br />
             Cleanliness,
@@ -35,7 +35,7 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="#shop"
-              className="btn !w-fit hover:!bg-[#EAB308] hover:!text-[#0D0D0F]"
+              className="inline-flex w-fit items-center gap-2 bg-white px-7 py-3 text-xs font-bold uppercase tracking-widest text-black transition hover:bg-[#EAB308] hover:text-black"
             >
               SHOP COLLECTION →
             </Link>
@@ -43,7 +43,7 @@ export default function Home() {
               href="https://www.instagram.com/rotndirt/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center border border-white/25 bg-black/40 px-7 py-3 text-xs font-bold uppercase tracking-widest text-ink backdrop-blur-sm transition hover:border-white"
+              className="inline-flex items-center border border-white/40 bg-black/50 px-7 py-3 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm transition hover:bg-white hover:text-black"
             >
               @rotndirt
             </a>
