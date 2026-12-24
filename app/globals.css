@@ -1,0 +1,10 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer base{body{@apply bg-bg text-ink font-sans antialiased}h1,h2{@apply font-display font-bold uppercase tracking-tight}
+:focus-visible{@apply outline outline-2 outline-ink outline-offset-2}}
+@layer components{.wrap{@apply mx-auto max-w-[1440px] px-4 md:px-12}
+.btn{@apply block w-full rounded-sm bg-ink px-6 py-4 text-center text-sm font-bold text-bg disabled:opacity-40}
+.badge{@apply rounded-sm border border-badge px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted}
+.input{@apply w-full rounded-sm border border-line bg-surface p-3 text-sm}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.ticker{animation:ticker 25s linear infinite}
+@media (prefers-reduced-motion:reduce){.ticker{animation:none}}
