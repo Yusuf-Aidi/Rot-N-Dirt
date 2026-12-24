@@ -124,27 +124,25 @@ export default function Home() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
           <div className="group aspect-[4/5] overflow-hidden border border-line bg-surface">
-            <img
-              src="/hero.jpg"
-              alt="Rot N Dirt Crew"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <img src="/hero.jpg" alt="Rot N Dirt Crew" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </div>
           <div className="group aspect-[4/5] overflow-hidden border border-line bg-surface">
-            <img
-              src="/Lalat.jpg"
-              alt="Rot N Dirt Lookbook"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <img src="/Lalat.jpg" alt="Rot N Dirt Lalat" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </div>
           <div className="group aspect-[4/5] overflow-hidden border border-line bg-surface">
-            <img
-              src="/Logo.jpg"
-              alt="Rot N Dirt Logo"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <img src="/Long.jpg" alt="Rot N Dirt Longsleeve" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          {/* Tambahan foto baru tinggal copy blok ini */}
+          <div className="group aspect-[4/5] overflow-hidden border border-line bg-surface">
+            <img src="/SK.jpg" alt="Rot N Dirt Lookbook 2" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div className="group aspect-[4/5] overflow-hidden border border-line bg-surface">
+            <img src="/SK1.jpg" alt="Rot N Dirt Lookbook 3" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div className="group aspect-[4/5] overflow-hidden border border-line bg-surface">
+            <img src="/SK2.jpg" alt="Rot N Dirt Lookbook 4" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </div>
         </div>
       </section>
