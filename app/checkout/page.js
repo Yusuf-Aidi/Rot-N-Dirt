@@ -34,3 +34,38 @@ export default function Checkout(){
    {msg&&!local&&<p role="status" className="text-muted">{msg}</p>}
   </aside></form>
 }
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxLEjzYzHjvbUl5jIOCwxe60vmqNIT59SQsSI8mNKQ/dev"; // ganti dengan URL /exec dari Langkah 2
+
+async function handleCheckout(e) {
+  e.preventDefault();
+
+  // Susun ringkasan pesanan dari keranjang
+  const daftarPesanan = items
+    .map((item) => `${item.name} (${item.size}) x${item.qty}`)
+    .join(", ");
+
+  // 1. Kirim data ke Google Sheets (tanpa memblokir browser dengan CORS)
+  try {
+    await fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nama: nama,
+        wa: noWa,
+        alamat: alamat,
+        pengiriman: kota === "Kota Tegal" ? "Kurir Lokal Kota Tegal (Rp 0)" : "JNE",
+        pesanan: daftarPesanan,
+        total: totalHarga,
+      }),
+    });
+  } catch (err) {
+    console.error("Gagal mencatat ke Sheets:", err);
+  }
+
+  // 2. Arahkan ke WhatsApp (langsung ke app WA dengan api.whatsapp.com / wa.me)
+  const teksWA = encodeURIComponent(
+    `Halo Rot N Dirt!\n\nSaya mau pesan:\n${daftarPesanan}\n\nTotal: Rp ${totalHarga.toLocaleString("id-ID")}\nNama: ${nama}\nPengiriman: ${kota}\nAlamat: ${alamat}`
+  );
+  window.open(`https://wa.me/628XXXXXXXXXX?text=${teksWA}`, "_blank"); // ganti nomor WA tujuan
+}
