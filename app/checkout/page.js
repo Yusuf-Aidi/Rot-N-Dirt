@@ -34,7 +34,7 @@ export default function Checkout(){
    {msg&&!local&&<p role="status" className="text-muted">{msg}</p>}
   </aside></form>
 }
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbxLEjzYzHjvbUl5jIOCwxe60vmqNIT59SQsSI8mNKQ/dev"; // ganti dengan URL /exec dari Langkah 2
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzk4k6MlIzSZBISqwjp2yBUu8cBDngBwGVpo_CdFhW4TF1WBhoxm724j2XoRR9SiZnN/exec"; // ganti dengan URL /exec dari Langkah 2
 
 async function handleCheckout(e) {
   e.preventDefault();
@@ -67,5 +67,5 @@ async function handleCheckout(e) {
   const teksWA = encodeURIComponent(
     `Halo Rot N Dirt!\n\nSaya mau pesan:\n${daftarPesanan}\n\nTotal: Rp ${totalHarga.toLocaleString("id-ID")}\nNama: ${nama}\nPengiriman: ${kota}\nAlamat: ${alamat}`
   );
-  window.open(`https://wa.me/628XXXXXXXXXX?text=${teksWA}`, "_blank"); // ganti nomor WA tujuan
+  window.open(`https://wa.me/6282314503474?text=${teksWA}`, "_blank"); // ganti nomor WA tujuan
 }
