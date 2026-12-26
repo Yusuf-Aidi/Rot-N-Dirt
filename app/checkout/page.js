@@ -44,18 +44,19 @@ export default function Checkout() {
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-        nama: f.nama,
-        wa: f.wa,
-        alamat: `${f.alamat}, ${f.kota}`,
-        pengiriman: 'Kurir Lokal Kota Tegal (Rp 0)',
-        pesanan: daftarPesanan,
-        total: total,
-        items: items.map((i) => ({
-          name: i.name,
-          size: i.size,
-          qty: i.qty,
-        })),
-      }),
+            nama: f.nama,
+            wa: f.wa,
+            alamat: `${f.alamat}, ${f.kota}`,
+            pengiriman: 'Kurir Lokal Kota Tegal (Rp 0)',
+            pesanan: daftarPesanan,
+            total: total,
+            items: items.map((i) => ({
+              name: i.name,
+              size: i.size,
+              qty: i.qty,
+            })),
+          }),
+        })
     } catch (err) {
       console.error('Gagal mencatat ke Sheets:', err)
     }
