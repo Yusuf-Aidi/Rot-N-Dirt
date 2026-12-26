@@ -4,7 +4,7 @@ import { useCart } from '@/components/Providers'
 import { CITIES, JNE, WA, rp } from '@/lib/data'
 
 const SHEET_URL =
-  'https://script.google.com/macros/s/AKfycbyExxAAB03ZDIRemhwZ_FrW9q-RzAlJzPO_WIpFnQN0iv2HzNi151JUMsU7UjyjLG25/exec'
+  'https://script.google.com/macros/s/AKfycbxjitWzJISWGf57iM61k-RxuUztvbunQrZFg9-cSfMlmDu6dMGIOcVIuXWNZXH8G_rX/exec'
 
 export default function Checkout() {
   const { items, subtotal } = useCart()
