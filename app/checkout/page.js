@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useCart } from '@/components/Providers'
 import { CITIES, JNE, WA, rp } from '@/lib/data'
 
@@ -7,7 +8,8 @@ const SHEET_URL =
   'https://script.google.com/macros/s/AKfycbxjitWzJISWGf57iM61k-RxuUztvbunQrZFg9-cSfMlmDu6dMGIOcVIuXWNZXH8G_rX/exec'
 
 export default function Checkout() {
-  const { items, subtotal } = useCart()
+  const router = useRouter()
+  const { items, subtotal, clear } = useCart()
   const [f, setF] = useState({ nama: '', wa: '', alamat: '', kota: '' })
   const [svc, setSvc] = useState('REG')
   const [msg, setMsg] = useState('')
@@ -44,24 +46,24 @@ export default function Checkout() {
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            nama: f.nama,
-            wa: f.wa,
-            alamat: `${f.alamat}, ${f.kota}`,
-            pengiriman: 'Kurir Lokal Kota Tegal (Rp 0)',
-            pesanan: daftarPesanan,
-            total: total,
-            items: items.map((i) => ({
-              name: i.name,
-              size: i.size,
-              qty: i.qty,
-            })),
-          }),
-        })
+          nama: f.nama,
+          wa: f.wa,
+          alamat: `${f.alamat}, ${f.kota}`,
+          pengiriman: 'Kurir Lokal Kota Tegal (Rp 0)',
+          pesanan: daftarPesanan,
+          total: total,
+          items: items.map((i) => ({
+            name: i.name,
+            size: i.size,
+            qty: i.qty,
+          })),
+        }),
+      })
     } catch (err) {
       console.error('Gagal mencatat ke Sheets:', err)
     }
 
-    // 2. Arahkan ke WhatsApp
+    // 2. Siapkan pesan & buka WhatsApp
     const text = [
       'Halo, saya mau pesan:',
       ...items.map(
@@ -74,12 +76,16 @@ export default function Checkout() {
       `Alamat: ${f.alamat}, ${f.kota}`,
     ].join('\n')
 
-    setLoading(false)
     window.open(
       `https://wa.me/${WA}?text=${encodeURIComponent(text)}`,
       '_blank',
       'noopener'
     )
+
+    // 3. Reset keranjang jadi [0] & pindah ke halaman awal
+    if (clear) clear()
+    setLoading(false)
+    router.push('/')
   }
 
   return (
